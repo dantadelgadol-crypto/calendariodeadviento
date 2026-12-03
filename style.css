@@ -1,0 +1,539 @@
+/* RESET */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* GENERAL */
+
+body{
+    font-family:Georgia, serif;
+
+    background:linear-gradient(
+        to bottom,
+        #123456,
+        #6bb7ff
+    );
+
+    color:white;
+
+    min-height:100vh;
+}
+
+.oculto{
+    display:none !important;
+}
+
+section{
+    min-height:100vh;
+
+    display:flex;
+    flex-direction:column;
+
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    padding:20px;
+}
+
+/* PUERTA Y SOBRE */
+
+#puerta,
+#sobre{
+
+    font-size:120px;
+
+    cursor:pointer;
+
+    transition:.8s;
+}
+
+#puerta:hover,
+#sobre:hover{
+
+    transform:scale(1.1);
+}
+
+.desaparecer{
+
+    opacity:0;
+
+    transform:scale(1.4);
+}
+
+/* CARTA */
+
+#carta{
+
+    background:#f4e7cb;
+
+    color:#5a3d2b;
+
+    width:min(700px,90vw);
+
+    padding:clamp(20px,4vw,40px);
+
+    border-radius:20px;
+
+    box-shadow:0 0 20px rgba(0,0,0,.2);
+
+    max-height:85vh;
+
+    overflow-y:auto;
+}
+
+#textoCarta{
+    font-size:clamp(
+        1.3rem,
+        3vw,
+        2rem
+    );
+    line-height:2.1;
+    font-family:'Marck Script', cursive;
+    font-weight:400;
+    letter-spacing:0.5px;
+    white-space:pre-line;
+    text-align:center;
+    max-width:800px;
+    margin:auto;
+}
+
+button{
+
+    margin-top:20px;
+
+    padding:12px 20px;
+
+    border:none;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-size:clamp(
+        0.9rem,
+        2vw,
+        1.1rem
+    );
+}
+
+/* TITULO */
+
+h1{
+
+    margin-bottom:30px;
+}
+
+/* CALENDARIO */
+
+#calendario{
+
+    width:min(850px,90vw);
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    grid-auto-rows:90px;
+
+    gap:12px;
+}
+
+/* TAMAÑOS */
+
+.ancha{
+    grid-column:span 2;
+}
+
+.alta{
+    grid-row:span 2;
+}
+
+.grande{
+    grid-column:span 2;
+    grid-row:span 2;
+}
+
+.final{
+    grid-column: 2 / 4;
+}
+
+/* REGALOS */
+
+.casilla{
+
+    position:relative;
+
+    border-radius:24px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:2rem;
+    font-weight:bold;
+
+    color:#3b2f2f;
+
+    cursor:pointer;
+
+    overflow:hidden;
+
+    box-shadow:
+        0 8px 20px rgba(0,0,0,.12);
+
+    transition:.3s;
+}
+
+.casilla:hover{
+
+    transform:
+        translateY(-5px)
+        scale(1.03);
+}
+
+/* COLORES */
+
+.rojo{
+    background:#e87a7a;
+    --lazo:#ffe8a3;
+}
+
+.rosa{
+    background:#f5b5c8;
+    --lazo:#d86c8e;
+}
+
+.azul{
+    background:#a8d8ff;
+    --lazo:#4c7db8;
+}
+
+.verde{
+    background:#b8dfb0;
+    --lazo:#fff4d6;
+}
+
+.lila{
+    background:#d9c2ff;
+    --lazo:#f6d1ff;
+}
+
+.amarillo{
+    background:#ffe7a3;
+    --lazo:#c49a4d;
+}
+
+/* CINTAS */
+
+.casilla::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:50%;
+    top:0;
+
+    transform:translateX(-50%);
+
+    width:12px;
+    height:100%;
+
+    background:var(--lazo);
+}
+
+.casilla::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+    top:50%;
+
+    transform:translateY(-50%);
+
+    width:100%;
+    height:12px;
+
+    background:var(--lazo);
+}
+
+.casilla span{
+
+    position:relative;
+
+    z-index:2;
+}
+
+/* CASILLA ABIERTA */
+
+.abierta{
+
+    opacity:.4;
+
+    filter:grayscale(100%);
+}
+
+/* MODAL */
+
+#modal{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.6);
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    z-index:999;
+}
+
+#modal.oculto{
+    display:none !important;
+}
+
+#contenidoModal{
+
+    background:white;
+
+    color:#333;
+
+    width:min(700px,90vw);
+
+    height:min(90vh,900px);
+    
+    border-radius:25px;
+
+    padding:40px;
+
+    position:relative;
+
+    overflow:auto;
+
+    animation:abrirModal .4s ease;
+}
+
+@keyframes abrirModal{
+
+    from{
+        transform:scale(.7);
+        opacity:0;
+    }
+
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+#cerrarModal{
+
+    position:absolute;
+
+    top:15px;
+    
+    right:15px;
+
+    z-index:999999;
+
+    border:none;
+
+    background:#f4e7cb;
+
+    color:#5a3d2b;
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.25);
+
+    font-size:24px;
+
+    cursor:pointer;
+}
+
+#contenidoDia{
+
+    max-width:600px;
+
+    margin:auto;
+
+    color:#5a3d2b;
+
+    font-size:1.4rem;
+
+    line-height:2;
+
+    text-align:left;
+
+    font-family: "Georgia", serif;
+}
+
+#contenidoDia p{
+    margin-bottom:24px;
+}
+
+#contenidoDia h2{
+
+    text-align:center;
+
+    font-size:2.5rem;
+
+    margin-bottom:35px;
+}
+
+.botonDia{
+
+    display:inline-block;
+
+    margin-top:30px;
+
+    padding:15px 25px;
+
+    border-radius:15px;
+
+    background:#d86c8e;
+
+    color:white;
+
+    text-decoration:none;
+
+    font-size:1.1rem;
+
+    font-weight:bold;
+
+    box-shadow:
+        0 8px 20px rgba(0,0,0,.15);
+
+    transition:.3s;
+}
+
+.botonDia:hover{
+
+    transform:translateY(-3px);
+
+    background:#c45f80;
+}
+
+.resultadoDia9{
+
+    margin-top:40px;
+}
+
+.resultadoDia9 p{
+
+    margin-bottom:25px;
+}
+
+.modoSecreto{
+
+    opacity:.25;
+
+    transition:1s;
+}
+
+#avisoSecreto{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.85);
+
+    color:white;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:5000;
+
+    text-align:center;
+}
+
+#overlayDia12{
+
+    position:fixed;
+    inset:0;
+
+    background:rgba(0,0,0,.92);
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    flex-direction:column;
+
+    z-index:999999;
+
+    color:white;
+
+    text-align:center;
+
+    font-size:2rem;
+}
+
+#textoDia12{
+
+    cursor:pointer;
+
+    max-width:600px;
+
+    padding:30px;
+}
+
+#regaloDia12{
+
+    width:220px;
+
+    max-width:30vw;
+
+    cursor:pointer;
+
+    position:absolute;
+
+    right:-300px;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    animation:entrarDia12 1.5s forwards;
+}
+
+@keyframes entrarDia12{
+
+    from{
+
+        right:-300px;
+    }
+
+    to{
+
+        right:40px;
+    }
+}
+
+#regaloDia12Final{
+
+    width:220px;
+
+    max-width:80vw;
+
+    cursor:pointer;
+}
